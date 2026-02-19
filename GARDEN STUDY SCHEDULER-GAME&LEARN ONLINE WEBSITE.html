@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌼 Garden Study Scheduler</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #e8f5e9, #c8e6c9);
+      padding: 20px;
+      transition: background 0.5s;
+    }
+    body.night {
+      background: linear-gradient(to bottom, #263238, #37474f);
+      color: #fff;
+    }
+    h1 {
+      color: #2e7d32;
+      text-align: center;
+    }
+    body.night h1 {
+      color: #aed581;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background-color: #ffffffcc;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #a5d6a7;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #66bb6a;
+      color: white;
+    }
+    input, button, select {
+      padding: 8px;
+      margin: 5px;
+      width: 100%;
+      box-sizing: border-box;
+      font-size: 16px;
+      touch-action: manipulation;
+    }
+    #schedule, #summary, #gardenProgress, #motivation, #pomodoro, #games {
+      margin-top: 20px;
+      background-color: #ffffffcc;
+      padding: 15px;
+      border-radius: 10px;
+    }
+    #progressBar {
+      height: 30px;
+      width: 0%;
+      background: #66bb6a;
+      transition: width 1s;
+    }
+    #gardenStage {
+      font-size: 2em;
+      margin-top: 10px;
+      text-align: center;
+    }
+    #motivation ul {
+      line-height: 1.6;
+      padding-left: 20px;
+    }
+    .game-section {
+      margin-top: 20px;
+      padding: 10px;
+      background: #f1f8e9;
+      border-radius: 10px;
+    }
+    .theme-toggle {
+      float: right;
+      margin-top: -40px;
+    }
+    @media (max-width: 600px) {
+      input, button, select {
+        font-size: 16px;
+      }
+      .theme-toggle {
+        float: none;
+        display: block;
+        margin: 10px auto;
+      }
+    }
+  </style>
+</head>
+  <body>
+  <h1>🌻 Garden Study Scheduler 🌿</h1>
+  <button class="theme-toggle" onclick="toggleTheme()">🌞/🌙</button>
+
+ </script>
+  <div id="motivation">
+    <h3>🌱 Grow Your Plant with Purpose</h3>
+
+  <div class="stage">
+    <h2>1. Schedule Activities</h2>
+    <p>Plant your seed by planning your day.</p>
+      </div>
+
+    </body>
+
+
+  <label>👩 Name: <input type="text" id="studentName" placeholder="Your name" /></label>
+  <label>🎮 IGN: <input type="text" id="studentIGN" placeholder="In-game name" /></label><br />
+  <label>🕒 Available Time: <input type="time" id="startTime" /> to <input type="time" id="endTime" /></label><br />
+  <label>📚 Number of Subjects:
+    <select id="subjectCount">
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5">5</option>
+      <option value="6">6</option>
+      <option value="7">7</option>
+      <option value="8">8</option>
+      <option value="9">9</option>
+      <option value="10" selected>10</option>
+    </select>
+  </label>
+
+
+  <table id="taskTable">
+    <tr><th>Subject</th><th>Activity</th><th>Time (auto-filled)</th></tr>
+  </table>
+
+  <button onclick="createSchedule()">🌱 Create My Schedule</button>
+
+
+ <div class="stage">
+    <h2>2. Do Your Activities</h2>
+    <p>You're growing! Keep going strong.</p>
+      </div>
+
+
+</script>
+  <div id="motivation">
+    <h3>🌟 Wow! Your schedule are set! Enjoy now your alarm set my friend! </h3>
+
+
+<!-- Garden Style Alarm Clock -->
+<div class="garden-alarm">
+  <label for="alarmTime">⏰ Set Alarm Time (24h):</label>
+  <input type="time" id="alarmTime" />
+
+  <label for="alarmLabel">🌸 Alarm Label:</label>
+  <input type="text" id="alarmLabel" placeholder="Your done!" />
+
+  <label for="alarmSound">🎵 Choose Alarm Sound:</label>
+  <select id="alarmSound">
+    <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">Birdsong</option>
+    <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">Water Stream</option>
+    <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3">Wind Chimes</option>
+    <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3">Garden Bells</option>
+    <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3">Soft Piano</option>
+    <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3">Forest Ambience</option>
+    <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3">Gentle Guitar</option>
+    <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3">Classic Beep</option>
+    <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3">Synth Melody</option>
+    <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3">Ocean Waves</option>
+  </select>
+
+  <div class="preview-buttons">
+    <button onclick="previewSound()">🔊 Preview</button>
+    <button onclick="stopSound()">⏹ Stop</button>
+  </div>
+
+  <button onclick="setAlarm()">🌱 Set Alarm</button>
+  <button onclick="cancelAlarm()">🛑 Stop Alarm</button>
+  <p id="status"></p>
+</div>
+
+<audio id="alarmAudio" loop></audio>
+
+<style>
+  .garden-alarm {
+    background: #e6f4ea;
+    border: 2px solid #b2d8b2;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 400px;
+    font-family: 'Segoe UI', sans-serif;
+    color: #2e5d34;
+    margin: auto;
+  }
+  .garden-alarm label {
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+  }
+  .garden-alarm input,
+  .garden-alarm select,
+  .garden-alarm button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #a3c9a8;
+  }
+  .garden-alarm button {
+    background-color: #6dbf6d;
+    color: white;
+    border: none;
+    margin-top: 15px;
+  }
+  .garden-alarm button:hover {
+    background-color: #58a958;
+  }
+  .preview-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .preview-buttons button {
+    flex: 1;
+    background-color: #d4e9d4;
+    color: #2e5d34;
+  }
+  #status {
+    margin-top: 10px;
+    font-weight: 500;
+    text-align: center;
+  }
+</style>
+
+<script>
+  let alarmTimeout;
+  const audio = document.getElementById('alarmAudio');
+
+  function setAlarm() {
+    const time = document.getElementById('alarmTime').value;
+    const label = document.getElementById('alarmLabel').value || "Alarm!";
+    const sound = document.getElementById('alarmSound').value;
+
+    if (!time) {
+      alert("Please select a time.");
+      return;
+    }
+
+    const now = new Date();
+    const [h, m] = time.split(":").map(Number);
+    const alarmTime = new Date();
+    alarmTime.setHours(h, m, 0, 0);
+    if (alarmTime <= now) alarmTime.setDate(alarmTime.getDate() + 1);
+
+    const delay = alarmTime - now;
+    clearTimeout(alarmTimeout);
+    alarmTimeout = setTimeout(() => {
+      audio.src = sound;
+      audio.play().catch(() => {
+        alert("Autoplay blocked. Please tap anywhere to start the sound.");
+      });
+      alert(label);
+    }, delay);
+
+    document.getElementById('status').textContent = `🌼 Alarm set for ${alarmTime.toLocaleTimeString()}`;
+  }
+
+  function previewSound() {
+    const sound = document.getElementById('alarmSound').value;
+    audio.src = sound;
+    audio.play();
+  }
+
+  function stopSound() {
+    audio.pause();
+    audio.currentTime = 0;
+  }
+
+  function cancelAlarm() {
+    clearTimeout(alarmTimeout);
+    stopSound();
+    document.getElementById('status').textContent = "🛑 Alarm canceled.";
+  }
+</script>
+
+       </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      generateSubjectRows();
+      document.getElementById("subjectCount").addEventListener("change", generateSubjectRows);
+
+      if (localStorage.getItem('studentName')) {
+        document.getElementById('studentName').value = localStorage.getItem('studentName');
+      }
+      if (localStorage.getItem('studentIGN')) {
+        document.getElementById('studentIGN').value = localStorage.getItem('studentIGN');
+      }
+    });
+
+    function toggleTheme() {
+      document.body.classList.toggle('night');
+    }
+
+    function generateSubjectRows() {
+      const count = parseInt(document.getElementById('subjectCount').value);
+      const table = document.getElementById('taskTable');
+      table.innerHTML = '<tr><th>Subject</th><th>Activity</th><th>Time (auto-filled)</th></tr>';
+
+      for (let i = 0; i < count; i++) {
+        const row = document.createElement('tr');
+
+        const subjectCell = document.createElement('td');
+        const subjectInput = document.createElement('input');
+        subjectInput.type = 'text';
+        subjectInput.placeholder = `Subject ${i + 1}`;
+        subjectCell.appendChild(subjectInput);
+
+        const activityCell = document.createElement('td');
+        const activityInput = document.createElement('input');
+        activityInput.type = 'text';
+        activityInput.placeholder = `Activity ${i + 1}`;
+        activityCell.appendChild(activityInput);
+
+        const timeCell = document.createElement('td');
+        timeCell.className = 'autoTime';
+
+        row.appendChild(subjectCell);
+        row.appendChild(activityCell);
+        row.appendChild(timeCell);
+
+        table.appendChild(row);
+      }
+    }
+
+    function createSchedule() {
+      const name = document.getElementById("studentName").value;
+      const ign = document.getElementById("studentIGN").value;
+      localStorage.setItem('studentName', name);
+      localStorage.setItem('studentIGN', ign);
+
+      const start = document.getElementById('startTime').value;
+      const end = document.getElementById('endTime').value;
+      const startMinutes = convertToMinutes(start);
+      const endMinutes = convertToMinutes(end);
+      const totalMinutes = endMinutes - startMinutes;
+
+      const timeSlots = document.querySelectorAll('.autoTime');
+      const timePerTask = Math.floor(totalMinutes / timeSlots.length);
+
+      timeSlots.forEach((cell, i) => {
+        const taskStart = startMinutes + (i * timePerTask);
+        const taskEnd = taskStart + timePerTask;
+        cell.innerText = formatMinutes(taskStart) + ' - ' + formatMinutes(taskEnd);
+      });
+
+      document.getElementById('schedule').innerHTML =
+        `<h3>🌼 Hello <strong>${name}</strong> aka <em>${ign}</em>! Your garden schedule is blooming! 🌸</h3>`;
+    }
+
+    function convertToMinutes(t) {
+      const [h, m] = t.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function formatMinutes(m) {
+      const h = Math.floor(m / 60);
+      const mins = m % 60;
+      return (h < 10 ? '0' : '') + h + ':' + (mins < 10 ? '0' : '') + mins;
+    }
+
+    function playGame(name) {
+      alert(`🎮 ${name} is launching... Have fun!`);
+    }
+
+
+  </script>
+  <div id="motivation">
+    <h3>🌟 Time Management Tips from the Garden</h3>
+    <ul>
+      <li>🌱 Plant your priorities first</li>
+      <li>🌼 Use the Pomodoro technique</li>
+      <li>🌻 Set daily goals</li>
+      <li>🌸 Avoid multitasking</li>
+      <li>🌾 Schedule gaming as a reward</li>
+      <li>🌿 Use a planner or scheduler</li>
+      <li>🌺 Eliminate distractions</li>
+      <li>🌼 Break big tasks into smaller ones</li>
+      <li>🌻 Track your progress</li>
+      <li>🌸 Reflect weekly</li>
+      <li>🌿 Stay hydrated and rested</li>
+      <li>🌺 Use alarms and reminders</li>
+      <li>🌼 Study in a clean space</li>
+      <li>🌼 Play games after you finish all your activities</li>
+      <li>🌱 Play games that can help your critical thinking </li>
+      <li>🌻 Say no to unnecessary commitments</li>
+      <li>🌸 Celebrate small wins</li>
+      <li>🌺 Improve your academic performance!</li>
+
+    </ul>
+  </div>
+
+  <div id="pomodoro">
+    <h3>🍅 What Is the Pomodoro Technique?</h3>
+    <p>The Pomodoro Technique helps you stay focused by working in short bursts with breaks in between:</p>
+    <ul>
+      <li>⏱ Work for <strong>25 minutes</strong></li>
+      <li>🌼 Take a <strong>5-minute break</strong></li>
+      <li>🔁 After 4 cycles, take a <strong>longer break</strong> (15–30 minutes)</li>
+    </ul>
+    <p>It’s like planting focus seeds and watering them with rest — your garden of learning will bloom beautifully! 🌸</p>
+  </div>
+
+</script>
+  <div id="motivation">
+    <h3>🌟 Now that you're done with your activities, check these online games that can help your critical thinking!</h3>
+    <ul>
+
+
+  <div id="games">
+  <h3>🎮 Play Games Inside the Garden</h3>
+
+  <div class="game-section">
+    <h4>🧬 Memory Match</h4>
+    <a href="https://memorymatching.com/" target="_blank">
+      <button>Play Online</button>
+    </a>
+  </div>
+
+  <div class="game-section">
+    <h4>🧮 Math Quiz</h4>
+    <a href="https://www.mathplayground.com/ASB_AlienAddition.html" target="_blank">
+      <button>Play Online</button>
+    </a>
+  </div>
+
+  <div class="game-section">
+    <h4>🔤 Word Scramble</h4>
+    <a href="https://www.wordunscrambler.me/" target="_blank">
+      <button>Play Online</button>
+    </a>
+  </div>
+
+  <div class="game-section">
+    <h4>🔍 Pattern Match</h4>
+    <a href="https://www.education.com/game/patterns/" target="_blank">
+      <button>Play Online</button>
+    </a>
+  </div>
+
+  <div class="game-section">
+    <h4>❓ Trivia Quiz</h4>
+    <a href="https://kids.nationalgeographic.com/games/quizzes" target="_blank">
+      <button>Play Online</button>
+    </a>
+  </div>
+</div>
+
+
+<div class="stage">
+    <h2>3. Finished Activities</h2>
+    <p>Congrats my dear friend! You finished all your activities and completed all the games! Bravo!</p>
+      </div>
+
+  <p id="congrats">🎉 Congratulations! Your plant has bloomed and so have you!</p>
+</body>
+
+
+
+ </script>
+  <div id="motivation">
+    <ul>
+      <li>🌱 These games are good for your critical thiking</li>
+      <li>🌼 You don't just enjoy but it also train your mind</li>
+      <li>🌻 Always remeber to continue learning everyday</li>
+      <li>🌸 Make sure you enjoy your academic and teenage life</li>
+      <li>🌾 Don't stress yourself</li>
+      <li>🌿 You can play online games but make sure that you always submit your requirements in school </li>
+      <li>🌺 Continue to grow like a plant my dear!</li>
+    </ul>
+
+
+
+  <audio id="alarmSound" src="https://www.soundjay.com/button/beep-07.wav" preload="auto"></audio>
+  <audio id="congratsSound" src="https://www.soundjay.com/human/cheering-01.mp3" preload="auto"></audio>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      generateSubjectRows();
+      document.getElementById("subjectCount").addEventListener("change", generateSubjectRows);
+      if (localStorage.getItem('studentName')) {
+        document.getElementById('studentName').value = localStorage.getItem('studentName');
+      }
+      if (localStorage.getItem('studentIGN')) {
+        document.getElementById('studentIGN').value = localStorage.getItem
+</body>
+</html>
